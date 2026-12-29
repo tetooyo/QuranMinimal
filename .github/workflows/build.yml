@@ -15,10 +15,11 @@ jobs:
       - name: Install dependencies
         run: |
           sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends fakeroot
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends fakeroot libtinfo6 xz-utils
+          sudo ln -sf /usr/lib/x86_64-linux-gnu/libtinfo.so.6 /usr/lib/x86_64-linux-gnu/libtinfo.so.5
           sudo curl -fsSL https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus7/ldid_linux_x86_64 -o /usr/local/bin/ldid
           sudo chmod +x /usr/local/bin/ldid
-          
+
       - name: Setup Theos & iOS 9.3 SDK
         run: |
           git clone --recursive https://github.com/theos/theos.git $HOME/theos
@@ -26,7 +27,7 @@ jobs:
           curl -fsSL https://github.com/theos/sdks/releases/latest/download/iPhoneOS9.3.sdk.tar.xz -o /tmp/sdk.tar.xz
           tar -xf /tmp/sdk.tar.xz -C $HOME/theos/sdks
           rm /tmp/sdk.tar.xz
-          
+
       - name: Install Linux iOS toolchain
         run: |
           curl -fsSL https://github.com/sbingner/llvm-project/releases/download/v10.0.0-1/linux-ios-arm64e-clang-toolchain.tar.lzma -o /tmp/toolchain.tar.lzma
@@ -35,7 +36,7 @@ jobs:
           mkdir -p "$HOME/theos/toolchain/linux/iphone"
           mv "$TMP/ios-arm64e-clang-toolchain/"* "$HOME/theos/toolchain/linux/iphone/"
           rm -rf "$TMP" /tmp/toolchain.tar.lzma
-      
+
       - name: Fix line endings & permissions
         working-directory: QuranMinimal
         run: |
