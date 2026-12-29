@@ -15,7 +15,9 @@ jobs:
       - name: Install dependencies
         run: |
           sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ldid fakeroot
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends fakeroot
+          sudo curl -fsSL https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus7/ldid_linux_x86_64 -o /usr/local/bin/ldid
+          sudo chmod +x /usr/local/bin/ldid
           
       - name: Setup Theos & iOS 9.3 SDK
         run: |
