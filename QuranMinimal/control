@@ -1,0 +1,8 @@
+Package: com.tetooyo.quranminimal
+Name: Quran Minimal
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Minimal offline Quran app with Surah picker and Tajweed toggle for iPad (iOS 9.3.5)
+Maintainer: tetooyo
+Author: tetooyo
+Section: Utilities
