@@ -28,6 +28,7 @@ jobs:
           rm /tmp/sdk.tar.xz
 
       - name: Fix line endings & permissions
+        working-directory: QuranMinimal
         run: |
           sed -i 's/\r$//' control
           if [ -f layout/DEBIAN/postinst ]; then
@@ -36,8 +37,7 @@ jobs:
           fi
 
       - name: Build .deb package
-        env:
-          THEOS: ${{ github.workspace }}/theos
+        working-directory: QuranMinimal
         run: |
           export THEOS=$HOME/theos
           make package
@@ -46,4 +46,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: QuranMinimal-deb
-          path: packages/*.deb
+          path: QuranMinimal/packages/*.deb
