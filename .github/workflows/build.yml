@@ -14,9 +14,9 @@ jobs:
 
       - name: Install dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y dpkg ldid perl curl xz-utils git make fakeroot
-
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ldid fakeroot
+          
       - name: Setup Theos & iOS 9.3 SDK
         run: |
           git clone --recursive https://github.com/theos/theos.git $HOME/theos
